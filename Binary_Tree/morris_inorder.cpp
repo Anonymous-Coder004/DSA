@@ -1,0 +1,52 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct Node{
+    int data;
+    struct Node* left;
+    struct Node* right;
+    Node(int val){
+        data=val;
+        left=NULL;
+        right=NULL;
+    }
+};
+vector<int> inorderTraversal(Node* root){
+    vector<int>inorder;
+    Node* curr=root;
+    while(curr!=NULL){
+        if(curr->left==NULL){
+            inorder.push_back(curr->data);
+            curr=curr->right;
+        }
+        else{
+            Node* prev=curr->left;
+            while(prev->right&&prev->right!=curr){
+                prev=prev->right;
+            }
+            if(prev->right==NULL){
+                prev->right=curr;
+                curr=curr->left;
+            }
+            else{
+                prev->right=NULL;
+                inorder.push_back(curr->data);
+                curr=curr->right;
+            }
+        }
+    }
+    return inorder;
+}
+int main(){
+    Node* root = new Node(1);
+    root->left = new Node(2);
+    root->right = new Node(3);
+    root->left->left = new Node(4);
+    root->left->right = new Node(5);
+    vector<int> inorderResult=inorderTraversal(root);
+
+    cout << "Inorder Traversal Stored in Vector: ";
+    for (int val : inorderResult) {
+        cout << val << " ";
+    }
+    return 0;
+}
